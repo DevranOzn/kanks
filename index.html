@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kanks — notların, sadece senin</title>
+<meta name="description" content="Kanks: hızlı, sade ve tamamen bilgisayarında çalışan ücretsiz not uygulaması. Hesap yok, reklam yok, takip yok. Windows için.">
+<meta property="og:title" content="Kanks — notların, sadece senin">
+<meta property="og:description" content="Hızlı, sade ve tamamen bilgisayarında çalışan ücretsiz not uygulaması. Windows için.">
+<meta property="og:image" content="https://devranozn.github.io/kanks/img/app-tr.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0e0e11">
+<link rel="icon" href="kanks.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{
+  --bg:#0e0e11;--bg2:#121216;--card:#16161b;--raised:#1d1d24;--line:rgba(255,255,255,.07);--line2:rgba(255,255,255,.12);
+  --text:#ececf1;--text2:#b4b4bf;--muted:#80808d;--accent:#ffd54f;--accent2:#ff9d3d;--ink:#1a1500;
+  --font:"Segoe UI Variable Display","Segoe UI Variable Text","Segoe UI","Inter",system-ui,-apple-system,sans-serif;
+  --r:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:16px/1.6 var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:rgba(14,14,17,.72);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:28px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;letter-spacing:-.01em}
+.brand img{width:30px;height:30px}
+.links{display:flex;gap:22px;margin-left:auto;font-size:14.5px;color:var(--text2)}
+.links a:hover{color:var(--text)}
+.lang{display:flex;gap:2px;background:var(--raised);border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang button{all:unset;cursor:pointer;font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:999px;color:var(--muted)}
+.lang button[aria-pressed=true]{background:var(--line2);color:var(--text)}
+.nav-dl{font-size:14px;font-weight:600;background:var(--accent);color:var(--ink);padding:8px 16px;border-radius:999px}
+.nav-dl:hover{filter:brightness(1.06)}
+
+/* hero */
+.hero{position:relative;padding:92px 0 0;text-align:center}
+.glow{position:absolute;inset:-120px 0 auto;height:620px;pointer-events:none;
+  background:radial-gradient(600px 300px at 50% 30%,rgba(255,213,79,.16),transparent 70%),radial-gradient(500px 260px at 70% 10%,rgba(255,140,60,.10),transparent 70%)}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--text2);border:1px solid var(--line2);background:var(--bg2);padding:6px 14px;border-radius:999px;margin-bottom:26px}
+.pill b{color:var(--accent);font-weight:600;white-space:nowrap}
+h1{font-size:clamp(40px,6.4vw,76px);line-height:1.04;letter-spacing:-.035em;font-weight:800;max-width:900px;margin:0 auto}
+h1 em{font-style:normal;background:linear-gradient(100deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:clamp(17px,2vw,20px);color:var(--text2);max-width:640px;margin:22px auto 0}
+.cta{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:36px}
+.dl{display:inline-flex;align-items:center;gap:12px;background:var(--accent);color:var(--ink);font-weight:700;font-size:17px;padding:16px 28px;border-radius:14px;
+  box-shadow:0 10px 40px rgba(255,213,79,.25),inset 0 -2px 0 rgba(0,0,0,.12);transition:transform .15s,box-shadow .15s}
+.dl:hover{transform:translateY(-2px);box-shadow:0 14px 50px rgba(255,213,79,.35),inset 0 -2px 0 rgba(0,0,0,.12)}
+.dl svg{width:20px;height:20px}
+.meta{font-size:13.5px;color:var(--muted)}
+.shot{position:relative;margin:64px auto 0;max-width:1100px;border-radius:14px;border:1px solid var(--line2);overflow:hidden;
+  box-shadow:0 40px 120px rgba(0,0,0,.6),0 0 0 1px rgba(0,0,0,.4);background:#0e0e11}
+.shot .bar{height:34px;display:flex;align-items:center;gap:8px;padding:0 14px;background:#141418;border-bottom:1px solid var(--line)}
+.shot .bar i{width:11px;height:11px;border-radius:50%;background:#2a2a31}
+.shot .bar span{margin:0 auto;font-size:12px;color:var(--muted);transform:translateX(-24px)}
+.shot img{display:block;width:100%;height:auto}
+.fade{position:relative}
+.fade:after{content:"";position:absolute;left:0;right:0;bottom:0;height:140px;background:linear-gradient(transparent,var(--bg));pointer-events:none}
+
+/* sections */
+section{padding:110px 0 0}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+h2{font-size:clamp(30px,4vw,46px);line-height:1.1;letter-spacing:-.025em;font-weight:800;margin-top:12px;max-width:720px}
+.lead{color:var(--text2);font-size:18px;max-width:620px;margin-top:14px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:46px}
+.f{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px 24px;transition:border-color .2s,transform .2s}
+.f:hover{border-color:var(--line2);transform:translateY(-2px)}
+.f .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(255,213,79,.1);color:var(--accent);margin-bottom:16px}
+.f .ic svg{width:22px;height:22px}
+.f h3{font-size:17px;font-weight:700;letter-spacing:-.01em}
+.f p{color:var(--text2);font-size:15px;margin-top:6px}
+
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:46px}
+.m{border-radius:var(--r);padding:28px;border:1px solid var(--line);background:linear-gradient(160deg,var(--raised),var(--card))}
+.m .tag{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.m h3{font-size:22px;margin-top:8px;letter-spacing:-.015em}
+.m ul{list-style:none;margin-top:14px;display:grid;gap:8px}
+.m li{color:var(--text2);font-size:15px;padding-left:22px;position:relative}
+.m li:before{content:"";position:absolute;left:2px;top:9px;width:8px;height:8px;border-radius:2px;background:var(--accent);opacity:.8}
+
+.privacy{margin-top:110px;border-radius:24px;border:1px solid var(--line2);padding:56px;position:relative;overflow:hidden;
+  background:radial-gradient(500px 240px at 90% 0%,rgba(255,213,79,.12),transparent 70%),var(--bg2)}
+.privacy h2{margin-top:10px}
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:36px}
+.pgrid b{display:block;font-size:16px}
+.pgrid span{color:var(--text2);font-size:14.5px}
+.privacy .more{display:inline-block;margin-top:30px;color:var(--accent);font-weight:600;font-size:15px}
+
+.faq{max-width:780px;margin-top:40px}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:20px 0;font-weight:650;font-size:17px;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--muted);font-weight:400;font-size:22px;line-height:1}
+details[open] summary:after{content:"–"}
+details p{color:var(--text2);padding:0 0 20px;font-size:15.5px}
+
+.final{text-align:center;padding:120px 0 100px}
+.final h2{margin:0 auto}
+.final .cta{margin-top:30px}
+
+footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:18px;align-items:center}
+footer .sp{margin-left:auto;display:flex;gap:18px}
+footer a:hover{color:var(--text)}
+
+@media (max-width:900px){
+  .grid,.modes{grid-template-columns:1fr 1fr}.pgrid{grid-template-columns:1fr 1fr}.links{display:none}.nav-dl{margin-left:auto}
+}
+@media (max-width:600px){
+  .grid,.modes,.pgrid{grid-template-columns:1fr}.privacy{padding:32px 24px}.hero{padding-top:64px}.lang{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="#"><img src="kanks.svg" alt="">Kanks</a>
+  <div class="links">
+    <a href="#ozellikler" data-t="nav_features">Özellikler</a>
+    <a href="#modlar" data-t="nav_modes">Modlar</a>
+    <a href="#gizlilik" data-t="nav_privacy">Gizlilik</a>
+    <a href="#sss" data-t="nav_faq">SSS</a>
+  </div>
+  <div class="lang" role="group" aria-label="Dil / Language">
+    <button data-lang="tr" aria-pressed="true">TR</button><button data-lang="en" aria-pressed="false">EN</button>
+  </div>
+  <a class="nav-dl js-dl" href="https://github.com/DevranOzn/kanks/releases/latest" data-t="nav_dl">İndir</a>
+</div></nav>
+
+<header class="hero">
+  <div class="glow"></div>
+  <div class="wrap" style="position:relative">
+    <div class="pill"><b class="js-ver">Yeni</b> <span data-t="pill">Yazım yardımcısı, Mühendislik ve Kodhane modları</span></div>
+    <h1 data-t="h1" data-html>Notların, <em>sadece senin.</em></h1>
+    <p class="sub" data-t="sub">Hızlı, sade ve tamamen bilgisayarında çalışan not uygulaması. Hesap zorunlu değil, bulut zorunlu değil, reklam ve takip hiç yok.</p>
+    <div class="cta">
+      <a class="dl js-dl" href="https://github.com/DevranOzn/kanks/releases/latest">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10.3 4.5v7H3zM11.3 4.3 21 3v8.5h-9.7zM3 12.5h7.3v7L3 18.5zM11.3 12.5H21V21l-9.7-1.3z"/></svg>
+        <span data-t="dl_btn">Windows için ücretsiz indir</span>
+      </a>
+      <div class="meta"><span data-t="meta">Windows 10 ve 11 · Yönetici izni istemez · Kendini otomatik günceller</span><span class="js-size"></span></div>
+    </div>
+    <div class="fade"><div class="shot">
+      <div class="bar"><i></i><i></i><i></i><span>Kanks</span></div>
+      <img class="js-shot" src="img/app-tr.jpg" width="1360" height="820" alt="Kanks uygulamasının ekran görüntüsü: solda klasörler, ortada not listesi, sağda açık bir not">
+    </div></div>
+  </div>
+</header>
+
+<section id="ozellikler"><div class="wrap">
+  <div class="eyebrow" data-t="f_eyebrow">Özellikler</div>
+  <h2 data-t="f_h2">Yazmaya odaklan, gerisini Kanks düşünsün.</h2>
+  <p class="lead" data-t="f_lead">Basit bir not defteri gibi açılır, ihtiyaç duydukça güçlenir.</p>
+  <div class="grid">
+    <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg></div>
+      <h3 data-t="f1h">Zengin editör</h3><p data-t="f1p">Başlıklar, yapılacaklar, tablolar, kod blokları, formüller ve resimler. / ile her şeye ulaş.</p></div>
+    <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M4 12h7M4 17h5"/><path d="m14 17 2 2 4-5"/></svg></div>
+      <h3 data-t="f2h">Yazım yardımcısı</h3><p data-t="f2p">Yazarken kelime düzeltme, noktalama ve imla. Tab ile kelime tahmini.</p></div>
+    <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+      <h3 data-t="f3h">Şifreli notlar</h3><p data-t="f3p">Özel notlarını ayrı bir şifreyle kilitle. Kilitli notlar bilgisayarında şifreli durur.</p></div>
+    <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>
+      <h3 data-t="f4h">Görev panosu ve takvim</h3><p data-t="f4p">Hatırlatıcılar, pomodoro, görev panosu ve takvim. Bildirimler Windows'tan gelir.</p></div>
+    <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="8" r="2.5"/><circle cx="10" cy="18" r="2.5"/><path d="m8.3 7 7.4.7M7 8.3l2 7.4M16.3 9.8l-4.6 6.4"/></svg></div>
+      <h3 data-t="f5h">Bağlantı haritası</h3><p data-t="f5p">Notları birbirine bağla, etiketle, klasörle. Hepsini bir haritada gör.</p></div>
+    <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg></div>
+      <h3 data-t="f6h">Yapay zekâ asistanı</h3><p data-t="f6p">Özetle, düzelt, çevir, devam ettir. İsteğe bağlı, kendi API anahtarınla.</p></div>
+    <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 8.5a4 4 0 0 1-1 7.9"/><path d="m9 15 3-3 3 3M12 12v8"/></svg></div>
+      <h3 data-t="f7h">Eşitleme ve yedek</h3><p data-t="f7p">OneDrive ya da Google Drive klasörünle cihazlar arasında eşitle. Otomatik yedekler.</p></div>
+    <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div>
+      <h3 data-t="f8h">Her yerden hızlı not</h3><p data-t="f8p">Ctrl+Alt+N ile hangi uygulamadaysan hemen not al. Yapışkan notlar masaüstünde.</p></div>
+    <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>
+      <h3 data-t="f9h">5 dil, 10+ tema</h3><p data-t="f9p">Türkçe, English, Deutsch, Español, Français. Koyu ve açık temalar, animasyonlar.</p></div>
+  </div>
+</div></section>
+
+<section id="modlar"><div class="wrap">
+  <div class="eyebrow" data-t="m_eyebrow">Modlar</div>
+  <h2 data-t="m_h2">Kim olduğuna göre şekil alır.</h2>
+  <p class="lead" data-t="m_lead">İhtiyacın olan modu aç, kullanmadığın her şey gözden kaybolsun.</p>
+  <div class="modes">
+    <div class="m"><div class="tag" data-t="m1t">Öğrenci</div><h3 data-t="m1h">Derse hazır</h3><ul>
+      <li data-t="m1a">Notlardan otomatik bilgi kartları</li><li data-t="m1b">Aralıklı tekrar ile çalışma</li><li data-t="m1c">Ders programı ve sınav takvimi</li></ul></div>
+    <div class="m"><div class="tag" data-t="m2t">Mühendislik</div><h3 data-t="m2h">Hesap elinin altında</h3><ul>
+      <li data-t="m2a">15 kategoride birim çevirici</li><li data-t="m2b">Bilimsel hesap makinesi</li><li data-t="m2c">Teknik doküman şablonu</li></ul></div>
+    <div class="m"><div class="tag" data-t="m3t">Kodhane</div><h3 data-t="m3h">Yazılımcının kütüphanesi</h3><ul>
+      <li data-t="m3a">Tüm kod parçaların tek yerde</li><li data-t="m3b">Dile göre süz, anında ara</li><li data-t="m3c">Hata kaydı ve mimari karar şablonları</li></ul></div>
+  </div>
+</div></section>
+
+<div class="wrap" id="gizlilik"><div class="privacy">
+  <div class="eyebrow" data-t="p_eyebrow">Gizlilik</div>
+  <h2 data-t="p_h2">Kanks senin hakkında hiçbir veri toplamaz.</h2>
+  <div class="pgrid">
+    <div><b data-t="p1h">Yerel öncelikli</b><span data-t="p1p">Notların yalnızca senin bilgisayarında durur.</span></div>
+    <div><b data-t="p2h">Sunucu yok</b><span data-t="p2p">Bizim tarafımızda notlarını tutan bir sunucu yok.</span></div>
+    <div><b data-t="p3h">Reklam ve takip yok</b><span data-t="p3p">Analiz aracı, çerez ya da reklam kimliği yok.</span></div>
+    <div><b data-t="p4h">İmzalı güncellemeler</b><span data-t="p4p">Her güncelleme dijital olarak imzalı; değiştirilmiş paket kurulmaz.</span></div>
+  </div>
+  <a class="more" href="gizlilik.html" data-t="p_more">Gizlilik politikasının tamamı →</a>
+</div></div>
+
+<section id="sss"><div class="wrap">
+  <div class="eyebrow" data-t="q_eyebrow">Sık sorulanlar</div>
+  <h2 data-t="q_h2">Aklına takılanlar</h2>
+  <div class="faq">
+    <details><summary data-t="q1">Kanks ücretsiz mi?</summary><p data-t="a1">Evet. Kanks'ı kişisel ya da işle ilgili amaçlarla ücretsiz kullanabilirsin. Yapay zekâ asistanını kullanırsan, kullanım ücretini kendi Anthropic hesabın öder.</p></details>
+    <details><summary data-t="q2">Windows "bilgisayarınızı korudu" diyor, ne yapmalıyım?</summary><p data-t="a2">Kanks yeni bir uygulama olduğu için Windows SmartScreen ilk başta bu uyarıyı gösterebilir. "Ek bilgi"ye, ardından "Yine de çalıştır"a tıklaman yeterli. Kurulum dosyasını yalnızca bu siteden ya da GitHub sayfamızdan indir.</p></details>
+    <details><summary data-t="q3">Notlarım nerede saklanıyor?</summary><p data-t="a3">Bilgisayarında, Windows kullanıcı klasöründeki %APPDATA%\KanksNotes içinde. İstersen OneDrive ya da Google Drive klasörüne eşitleyebilir veya yedekleyebilirsin.</p></details>
+    <details><summary data-t="q4">Nasıl güncellenir?</summary><p data-t="a4">Kendiliğinden. Yeni sürüm çıktığında Kanks bunu fark eder, imzasını doğrular ve kurar. Tekrar kurulum indirmen gerekmez.</p></details>
+    <details><summary data-t="q5">Kaldırırsam notlarım silinir mi?</summary><p data-t="a5">Sen istemedikçe hayır. Kaldırırken Kanks notlarının da silinmesini isteyip istemediğini sorar; varsayılan cevap "Hayır"dır.</p></details>
+    <details><summary data-t="q6">Mac ya da telefon sürümü var mı?</summary><p data-t="a6">Şimdilik yalnızca Windows 10 ve 11. Diğer platformlar için gelişmeleri buradan duyuracağız.</p></details>
+  </div>
+</div></section>
+
+<div class="final"><div class="wrap">
+  <h2 data-t="c_h2">Hazırsan, başlayalım.</h2>
+  <div class="cta">
+    <a class="dl js-dl" href="https://github.com/DevranOzn/kanks/releases/latest">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10.3 4.5v7H3zM11.3 4.3 21 3v8.5h-9.7zM3 12.5h7.3v7L3 18.5zM11.3 12.5H21V21l-9.7-1.3z"/></svg>
+      <span data-t="dl_btn">Windows için ücretsiz indir</span>
+    </a>
+    <div class="meta js-ver-line"></div>
+  </div>
+</div></div>
+
+<footer><div class="wrap">
+  <span>© 2026 Devran Özen</span>
+  <a href="mailto:kanksapp@gmail.com">kanksapp@gmail.com</a>
+  <div class="sp">
+    <a href="gizlilik.html" data-t="ft_privacy">Gizlilik</a>
+    <a href="kosullar.html" data-t="ft_terms">Kullanım koşulları</a>
+    <a href="https://github.com/DevranOzn/kanks/releases" data-t="ft_releases">Tüm sürümler</a>
+  </div>
+</div></footer>
+
+<script>
+const EN = {
+  nav_features:"Features",nav_modes:"Modes",nav_privacy:"Privacy",nav_faq:"FAQ",nav_dl:"Download",
+  pill:"Writing assistant, Engineering and Kodhane modes",
+  h1:"Your notes, <em>yours only.</em>",
+  sub:"A fast, clean note app that runs entirely on your computer. No account required, no cloud required, and no ads or tracking at all.",
+  dl_btn:"Download free for Windows",meta:"Windows 10 and 11 · No admin rights needed · Updates itself",
+  f_eyebrow:"Features",f_h2:"Focus on writing. Kanks handles the rest.",f_lead:"Opens like a simple notepad and grows with you as you need more.",
+  f1h:"Rich editor",f1p:"Headings, to-dos, tables, code blocks, formulas and images. Type / to reach everything.",
+  f2h:"Writing assistant",f2p:"Word correction, punctuation and spelling as you type. Word prediction with Tab.",
+  f3h:"Locked notes",f3p:"Lock private notes with a separate password. Locked notes are stored encrypted on your PC.",
+  f4h:"Task board and calendar",f4p:"Reminders, pomodoro, a task board and a calendar. Notifications come from Windows.",
+  f5h:"Link map",f5p:"Link notes together, tag them, file them. See it all on one map.",
+  f6h:"AI assistant",f6p:"Summarize, fix, translate, continue. Optional, with your own API key.",
+  f7h:"Sync and backup",f7p:"Sync between devices through your OneDrive or Google Drive folder. Automatic backups.",
+  f8h:"Quick note from anywhere",f8p:"Press Ctrl+Alt+N in any app to jot something down. Sticky notes on your desktop.",
+  f9h:"5 languages, 10+ themes",f9p:"Türkçe, English, Deutsch, Español, Français. Dark and light themes, animations.",
+  m_eyebrow:"Modes",m_h2:"It takes the shape of who you are.",m_lead:"Turn on the modes you need; everything you don't use stays out of sight.",
+  m1t:"Student",m1h:"Ready for class",m1a:"Flashcards straight from your notes",m1b:"Study with spaced repetition",m1c:"Class schedule and exam calendar",
+  m2t:"Engineering",m2h:"Math at your fingertips",m2a:"Unit converter in 15 categories",m2b:"Scientific calculator",m2c:"Tech spec template",
+  m3t:"Kodhane",m3h:"A developer's library",m3a:"All your code snippets in one place",m3b:"Filter by language, search instantly",m3c:"Bug report and architecture decision templates",
+  p_eyebrow:"Privacy",p_h2:"Kanks collects no data about you.",
+  p1h:"Local-first",p1p:"Your notes live only on your computer.",p2h:"No servers",p2p:"There's no server on our side holding your notes.",
+  p3h:"No ads, no tracking",p3p:"No analytics, no cookies, no ad IDs.",p4h:"Signed updates",p4p:"Every update is digitally signed; tampered packages are rejected.",
+  p_more:"Read the full privacy policy →",
+  q_eyebrow:"FAQ",q_h2:"Good questions",
+  q1:"Is Kanks free?",a1:"Yes. You can use Kanks for free for personal or work purposes. If you use the AI assistant, usage is billed to your own Anthropic account.",
+  q2:"Windows says \"Windows protected your PC\". What do I do?",a2:"Because Kanks is a new app, Windows SmartScreen may show this warning at first. Click \"More info\", then \"Run anyway\". Only download the installer from this site or our GitHub page.",
+  q3:"Where are my notes stored?",a3:"On your computer, in %APPDATA%\\KanksNotes inside your Windows user folder. You can sync or back them up to your OneDrive or Google Drive folder if you like.",
+  q4:"How does it update?",a4:"On its own. When a new version is out, Kanks notices, verifies its signature and installs it. No need to download the installer again.",
+  q5:"Will uninstalling delete my notes?",a5:"Not unless you want it to. When uninstalling, Kanks asks whether to delete your notes too; the default answer is \"No\".",
+  q6:"Is there a Mac or mobile version?",a6:"For now, Windows 10 and 11 only. We'll announce other platforms here.",
+  c_h2:"Ready when you are.",ft_privacy:"Privacy",ft_terms:"Terms of use",ft_releases:"All releases"
+};
+const TR = {}; document.querySelectorAll('[data-t]').forEach(e => TR[e.dataset.t] = e.innerHTML);
+let LANG = 'tr', REL = null;
+function setLang(l) {
+  LANG = l; document.documentElement.lang = l;
+  document.querySelectorAll('[data-t]').forEach(e => { const v = (l === 'en' ? EN : TR)[e.dataset.t]; if (v != null) e.innerHTML = v; });
+  document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
+  const img = document.querySelector('.js-shot'); img.src = `img/app-${l}.jpg`;
+  img.alt = l === 'en' ? 'Screenshot of Kanks: folders on the left, note list in the middle, an open note on the right' : 'Kanks uygulamasının ekran görüntüsü: solda klasörler, ortada not listesi, sağda açık bir not';
+  document.title = l === 'en' ? 'Kanks — your notes, yours only' : 'Kanks — notların, sadece senin';
+  for (const a of document.querySelectorAll('a[href$="gizlilik.html"], a[href$="kosullar.html"]')) a.href = a.getAttribute('href').split('?')[0] + (l === 'en' ? '?lang=en' : '');
+  try { localStorage.setItem('kanks-lang', l); } catch (e) {}
+  showRelease();
+}
+function showRelease() {
+  if (!REL) return;
+  const v = REL.tag_name.replace(/^v/, ''), mb = Math.round(REL.setup.size / 1048576);
+  document.querySelector('.js-ver').textContent = (LANG === 'en' ? 'New in ' : 'Yeni · ') + v;
+  document.querySelector('.js-size').textContent = ` · ${mb} MB`;
+  document.querySelector('.js-ver-line').textContent = (LANG === 'en' ? `Version ${v} · ${mb} MB · Windows 10 and 11` : `Sürüm ${v} · ${mb} MB · Windows 10 ve 11`);
+}
+document.querySelectorAll('.lang button').forEach(b => b.onclick = () => setLang(b.dataset.lang));
+let pref = null; try { pref = new URLSearchParams(location.search).get('lang') || localStorage.getItem('kanks-lang'); } catch (e) {}
+setLang(pref === 'en' || pref === 'tr' ? pref : ((navigator.language || 'tr').toLowerCase().startsWith('tr') ? 'tr' : 'en'));
+// en son sürümün kurulum dosyasına doğrudan bağlantı (GitHub'a ulaşılamazsa sürümler sayfasına gider)
+fetch('https://api.github.com/repos/DevranOzn/kanks/releases/latest').then(r => r.ok ? r.json() : null).then(j => {
+  if (!j) return;
+  const setup = (j.assets || []).find(a => /^Kanks_Kurulum_.*\.exe$/i.test(a.name));
+  if (!setup) return;
+  REL = { tag_name: j.tag_name, setup };
+  document.querySelectorAll('.js-dl').forEach(a => a.href = setup.browser_download_url);
+  showRelease();
+}).catch(() => {});
+</script>
+</body>
+</html>
