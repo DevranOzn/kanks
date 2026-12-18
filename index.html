@@ -76,7 +76,7 @@ h2{font-size:clamp(30px,4vw,46px);line-height:1.1;letter-spacing:-.025em;font-we
 .f h3{font-size:17px;font-weight:700;letter-spacing:-.01em}
 .f p{color:var(--text2);font-size:15px;margin-top:6px}
 
-.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:46px}
+.modes{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:46px}
 .m{border-radius:var(--r);padding:28px;border:1px solid var(--line);background:linear-gradient(160deg,var(--raised),var(--card))}
 .m .tag{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
 .m h3{font-size:22px;margin-top:8px;letter-spacing:-.015em}
@@ -136,7 +136,7 @@ footer a:hover{color:var(--text)}
 <header class="hero">
   <div class="glow"></div>
   <div class="wrap" style="position:relative">
-    <div class="pill"><b class="js-ver">Yeni</b> <span data-t="pill">Yazım yardımcısı, Mühendislik ve Kodhane modları</span></div>
+    <div class="pill"><b class="js-ver">Yeni</b> <span data-t="pill">Sınav modu, sesi yazıya dökme, telefondan gönderme</span></div>
     <h1 data-t="h1" data-html>Notların, <em>sadece senin.</em></h1>
     <p class="sub" data-t="sub">Hızlı, sade ve tamamen bilgisayarında çalışan not uygulaması. Hesap zorunlu değil, bulut zorunlu değil, reklam ve takip hiç yok.</p>
     <div class="cta">
@@ -159,9 +159,9 @@ footer a:hover{color:var(--text)}
   <p class="lead" data-t="f_lead">Basit bir not defteri gibi açılır, ihtiyaç duydukça güçlenir.</p>
   <div class="grid">
     <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg></div>
-      <h3 data-t="f1h">Zengin editör</h3><p data-t="f1p">Başlıklar, yapılacaklar, tablolar, kod blokları, formüller ve resimler. / ile her şeye ulaş.</p></div>
+      <h3 data-t="f1h">Zengin editör</h3><p data-t="f1p">Başlıklar, yapılacaklar, tablolar, kod, formüller, kalemle çizim ve A4 sayfa görünümü. / ile her şeye ulaş.</p></div>
     <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M4 12h7M4 17h5"/><path d="m14 17 2 2 4-5"/></svg></div>
-      <h3 data-t="f2h">Yazım yardımcısı</h3><p data-t="f2p">Yazarken kelime düzeltme, noktalama ve imla. Tab ile kelime tahmini.</p></div>
+      <h3 data-t="f2h">Yazım yardımcısı</h3><p data-t="f2p">5 dilde yazarken kelime düzeltme, noktalama ve imla. Notun dilini kendisi anlar, Tab ile tahmin eder.</p></div>
     <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
       <h3 data-t="f3h">Şifreli notlar</h3><p data-t="f3p">Özel notlarını ayrı bir şifreyle kilitle. Kilitli notlar bilgisayarında şifreli durur.</p></div>
     <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>
@@ -176,6 +176,12 @@ footer a:hover{color:var(--text)}
       <h3 data-t="f8h">Her yerden hızlı not</h3><p data-t="f8p">Ctrl+Alt+N ile hangi uygulamadaysan hemen not al. Yapışkan notlar masaüstünde.</p></div>
     <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>
       <h3 data-t="f9h">5 dil, 10+ tema</h3><p data-t="f9p">Türkçe, English, Deutsch, Español, Français. Koyu ve açık temalar, animasyonlar.</p></div>
+    <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h2M6 8v8M10 4v16M14 7v10M18 10v4M22 12h0"/></svg></div>
+      <h3 data-t="f10h">Sesi yazıya dök, sesle yaz</h3><p data-t="f10p">Kayıtları internetsiz yazıya çevir ya da konuşarak yaz. Sesin bilgisayarından hiç çıkmaz.</p></div>
+    <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2M8 10h8M8 14h5"/></svg></div>
+      <h3 data-t="f11h">Ekrandan yazı yakala</h3><p data-t="f11p">Ctrl+Alt+T ile ekranın bir bölümünü seç, içindeki yazı nota gelsin. Resimlerdeki yazılar da aranır.</p></div>
+    <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div>
+      <h3 data-t="f12h">Telefondan gönder</h3><p data-t="f12p">QR kodu okut; telefondan not ve fotoğraf aynı Wi-Fi üzerinden doğrudan bilgisayarına gelsin. Bulut yok.</p></div>
   </div>
 </div></section>
 
@@ -184,6 +190,8 @@ footer a:hover{color:var(--text)}
   <h2 data-t="m_h2">Kim olduğuna göre şekil alır.</h2>
   <p class="lead" data-t="m_lead">İhtiyacın olan modu aç, kullanmadığın her şey gözden kaybolsun.</p>
   <div class="modes">
+    <div class="m"><div class="tag" data-t="m4t">Sınav</div><h3 data-t="m4h">Hedefe kilitlen</h3><ul>
+      <li data-t="m4a">YKS, KPSS, ALES, LGS, SAT, IELTS ve dahası</li><li data-t="m4b">Konu takibi ve geri sayım</li><li data-t="m4c">Deneme grafiği ve yanlış defteri</li></ul></div>
     <div class="m"><div class="tag" data-t="m1t">Öğrenci</div><h3 data-t="m1h">Derse hazır</h3><ul>
       <li data-t="m1a">Notlardan otomatik bilgi kartları</li><li data-t="m1b">Aralıklı tekrar ile çalışma</li><li data-t="m1c">Ders programı ve sınav takvimi</li></ul></div>
     <div class="m"><div class="tag" data-t="m2t">Mühendislik</div><h3 data-t="m2h">Hesap elinin altında</h3><ul>
@@ -242,13 +250,16 @@ footer a:hover{color:var(--text)}
 <script>
 const EN = {
   nav_features:"Features",nav_modes:"Modes",nav_privacy:"Privacy",nav_faq:"FAQ",nav_dl:"Download",
-  pill:"Writing assistant, Engineering and Kodhane modes",
+  pill:"Exam mode, audio transcription, send from phone",
   h1:"Your notes, <em>yours only.</em>",
   sub:"A fast, clean note app that runs entirely on your computer. No account required, no cloud required, and no ads or tracking at all.",
   dl_btn:"Download free for Windows",meta:"Windows 10 and 11 · No admin rights needed · Updates itself",
   f_eyebrow:"Features",f_h2:"Focus on writing. Kanks handles the rest.",f_lead:"Opens like a simple notepad and grows with you as you need more.",
-  f1h:"Rich editor",f1p:"Headings, to-dos, tables, code blocks, formulas and images. Type / to reach everything.",
-  f2h:"Writing assistant",f2p:"Word correction, punctuation and spelling as you type. Word prediction with Tab.",
+  f1h:"Rich editor",f1p:"Headings, to-dos, tables, code, formulas, pen drawing and A4 page view. Type / to reach everything.",
+  f2h:"Writing assistant",f2p:"Word correction, punctuation and spelling in 5 languages. Detects your note's language and predicts words with Tab.",
+  f10h:"Transcribe and dictate",f10p:"Turn recordings into text offline, or type by speaking. Your voice never leaves your computer.",
+  f11h:"Grab text from screen",f11p:"Select part of the screen with Ctrl+Alt+T and its text lands in your note. Text in images is searchable too.",
+  f12h:"Send from phone",f12p:"Scan a QR code; notes and photos from your phone come straight to your computer over the same Wi-Fi. No cloud.",
   f3h:"Locked notes",f3p:"Lock private notes with a separate password. Locked notes are stored encrypted on your PC.",
   f4h:"Task board and calendar",f4p:"Reminders, pomodoro, a task board and a calendar. Notifications come from Windows.",
   f5h:"Link map",f5p:"Link notes together, tag them, file them. See it all on one map.",
@@ -259,6 +270,7 @@ const EN = {
   m_eyebrow:"Modes",m_h2:"It takes the shape of who you are.",m_lead:"Turn on the modes you need; everything you don't use stays out of sight.",
   m1t:"Student",m1h:"Ready for class",m1a:"Flashcards straight from your notes",m1b:"Study with spaced repetition",m1c:"Class schedule and exam calendar",
   m2t:"Engineering",m2h:"Math at your fingertips",m2a:"Unit converter in 15 categories",m2b:"Scientific calculator",m2c:"Tech spec template",
+  m4t:"Exam",m4h:"Lock on to your goal",m4a:"SAT, ACT, IELTS, GRE and more",m4b:"Topic tracking and countdown",m4c:"Practice test chart and mistakes notebook",
   m3t:"Kodhane",m3h:"A developer's library",m3a:"All your code snippets in one place",m3b:"Filter by language, search instantly",m3c:"Bug report and architecture decision templates",
   p_eyebrow:"Privacy",p_h2:"Kanks collects no data about you.",
   p1h:"Local-first",p1p:"Your notes live only on your computer.",p2h:"No servers",p2p:"There's no server on our side holding your notes.",
